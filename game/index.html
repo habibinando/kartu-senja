@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu Senja — Duel Kartu di Meja Senja</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <span class="brand">🌇 KARTU SENJA</span>
+    <span id="hud-mode">Duel Cerita</span>
+    <span id="hud-rival">Rival: —</span>
+    <span class="spacer"></span>
+    <span id="hud-turn">Giliran 1</span>
+    <span id="hud-score">Skor: 0</span>
+    <span id="hud-deck">Dek: 50</span>
+    <span id="hud-discard">Buang: 0</span>
+    <button id="hud-mute" type="button">🔊 Suara: hidup (M)</button>
+  </header>
+  <div id="table">
+    <div class="zone" id="rival-zone">
+      <div class="fighter">
+        <div class="who">
+          <div class="portrait" id="rival-portrait">👑</div>
+          <div>
+            <div class="name" id="rival-name">Ratu Senja</div>
+            <div class="title" id="rival-title">Penguasa senja</div>
+          </div>
+        </div>
+        <div class="hpbar"><div class="hpfill" id="rival-hpfill" style="width:100%"></div><div class="hptext" id="rival-hptext">36 / 36</div></div>
+        <div class="statusline" id="rival-status"></div>
+      </div>
+      <div class="hand" id="rival-hand"></div>
+    </div>
+    <div id="center-row">
+      <div class="pile"><div class="stack deck"></div><div class="count" id="deck-count">50 kartu</div><div class="label">DEK</div></div>
+      <div class="pile"><div class="stack discard" id="discard-stack"></div><div class="count" id="discard-count">0 kartu</div><div class="label">TUMPUKAN BUANG</div></div>
+      <div id="center-info">
+        <div id="banner"></div>
+        <div id="log">Duel dimulai.</div>
+        <div id="turn-line"></div>
+        <div id="energy-row">
+          <span id="energy-label">Energi:</span>
+          <span id="energy-pips"></span>
+          <button id="end-turn" type="button">Akhiri Giliran ⏎</button>
+        </div>
+      </div>
+      <div class="pile"><div class="stack discard" id="lastplayed-stack"></div><div class="count" id="lastplayed-count">—</div><div class="label">KARTU TERAKHIR</div></div>
+    </div>
+    <div class="zone" id="player-zone">
+      <div class="fighter">
+        <div class="who">
+          <div class="portrait">🧑‍🎤</div>
+          <div>
+            <div class="name">Kamu</div>
+            <div class="title">Penantang senja</div>
+          </div>
+        </div>
+        <div class="hpbar"><div class="hpfill you" id="player-hpfill" style="width:100%"></div><div class="hptext" id="player-hptext">30 / 30</div></div>
+        <div class="statusline" id="player-status"></div>
+      </div>
+      <div class="hand" id="player-hand"></div>
+    </div>
+    <div id="flying"></div>
+  </div>
+  <div id="overlay"></div>
+  <footer id="help">
+    Klik kartu untuk memainkannya · <b>1–5</b> pilih kartu · <b>Enter</b> akhiri giliran ·
+    <b>M</b> suara · <b>R</b> mulai ulang duel · <b>Esc</b> kembali ke judul.
+    Suit unggul: 🏮 &gt; 🍃 &gt; 🌊 &gt; ⭐ &gt; 🏮 (+50% damage). Kombo: rantai suit sama, pasangan rank sama, urutan rank berurutan.
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
